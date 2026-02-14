@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMAGE OF TRIGON</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+        text-align: center;
+    }
+
+    header {
+        background: #1565c0;
+        color: white;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    header p {
+        margin: 5px 0 0;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .upload-box {
+        margin: 30px auto;
+        padding: 20px;
+        width: 90%;
+        max-width: 500px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    input[type="file"] {
+        margin: 10px 0;
+    }
+
+    button {
+        background: #42a5f5;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1e88e5;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        width: 90%;
+        margin: auto;
+    }
+
+    .photo-card {
+        background: white;
+        padding: 10px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: relative;
+        transition: transform 0.3s;
+    }
+
+    .photo-card:hover {
+        transform: scale(1.05);
+    }
+
+    .photo-card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .delete-btn {
+        margin-top: 8px;
+        background: #ef5350;
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 15px;
+    }
+
+    .delete-btn:hover {
+        background: #d32f2f;
+    }
+
+    footer {
+        margin-top: 30px;
+        padding: 15px;
+        background: #1565c0;
+        color: white;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>IMAGE OF TRIGON</h1>
+    <p>Galeri Edukatif & Persahabatan</p>
+</header>
+
+<div class="upload-box">
+    <h3>Tambahkan Foto Pembelajaran</h3>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+    <br>
+    <button onclick="addPhotos()">Tambah Foto</button>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<footer>
+    By Farhan
+</footer>
+
+<script>
+    const gallery = document.getElementById("gallery");
+
+    function addPhotos() {
+        const input = document.getElementById("photoInput");
+        const files = input.files;
+
+        if (files.length === 0) {
+            alert("Pilih foto dulu, manusia modern.");
+            return;
+        }
+
+        Array.from(files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const photoCard = document.createElement("div");
+                photoCard.className = "photo-card";
+
+                const img = document.createElement("img");
+                img.src = e.target.result;
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Hapus";
+                deleteBtn.className = "delete-btn";
+                deleteBtn.onclick = function() {
+                    photoCard.remove();
+                };
+
+                photoCard.appendChild(img);
+                photoCard.appendChild(deleteBtn);
+                gallery.appendChild(photoCard);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
